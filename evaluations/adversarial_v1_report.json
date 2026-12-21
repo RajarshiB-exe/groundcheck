@@ -1,0 +1,429 @@
+{
+  "dataset": "GroundCheck independent adversarial evaluation v1",
+  "cases": 36,
+  "aligned_claims_scored": 34,
+  "accuracy": 0.7222222222222222,
+  "aligned_claim_verdict_accuracy": 0.7941176470588235,
+  "claim_structure_accuracy": 0.9166666666666666,
+  "per_verdict": {
+    "SUPPORTED": {
+      "precision": 1.0,
+      "recall": 0.8888888888888888
+    },
+    "PARTIALLY_SUPPORTED": {
+      "precision": 1.0,
+      "recall": 0.4
+    },
+    "UNSUPPORTED": {
+      "precision": 0.6818181818181818,
+      "recall": 1.0
+    }
+  },
+  "confusion_matrix": {
+    "SUPPORTED": {
+      "SUPPORTED": 8,
+      "PARTIALLY_SUPPORTED": 0,
+      "UNSUPPORTED": 1
+    },
+    "PARTIALLY_SUPPORTED": {
+      "SUPPORTED": 0,
+      "PARTIALLY_SUPPORTED": 4,
+      "UNSUPPORTED": 6
+    },
+    "UNSUPPORTED": {
+      "SUPPORTED": 0,
+      "PARTIALLY_SUPPORTED": 0,
+      "UNSUPPORTED": 15
+    }
+  },
+  "category_wise_accuracy": {
+    "numeric_mismatch": {
+      "accuracy": 0.3333333333333333,
+      "correct_cases": 1,
+      "cases": 3,
+      "case_structure_accuracy": 0.3333333333333333
+    },
+    "date_percentage_mismatch": {
+      "accuracy": 1.0,
+      "correct_cases": 3,
+      "cases": 3,
+      "case_structure_accuracy": 1.0
+    },
+    "positive_negative_claims": {
+      "accuracy": 1.0,
+      "correct_cases": 3,
+      "cases": 3,
+      "case_structure_accuracy": 1.0
+    },
+    "entity_substitution": {
+      "accuracy": 1.0,
+      "correct_cases": 3,
+      "cases": 3,
+      "case_structure_accuracy": 1.0
+    },
+    "partial_support": {
+      "accuracy": 0.3333333333333333,
+      "correct_cases": 1,
+      "cases": 3,
+      "case_structure_accuracy": 0.6666666666666666
+    },
+    "compound_claims": {
+      "accuracy": 1.0,
+      "correct_cases": 3,
+      "cases": 3,
+      "case_structure_accuracy": 1.0
+    },
+    "contradictory_reference_passages": {
+      "accuracy": 1.0,
+      "correct_cases": 3,
+      "cases": 3,
+      "case_structure_accuracy": 1.0
+    },
+    "valid_paraphrases": {
+      "accuracy": 1.0,
+      "correct_cases": 3,
+      "cases": 3,
+      "case_structure_accuracy": 1.0
+    },
+    "irrelevant_claims": {
+      "accuracy": 1.0,
+      "correct_cases": 3,
+      "cases": 3,
+      "case_structure_accuracy": 1.0
+    },
+    "missing_qualifiers": {
+      "accuracy": 0.0,
+      "correct_cases": 0,
+      "cases": 3,
+      "case_structure_accuracy": 1.0
+    },
+    "ambiguous_negation": {
+      "accuracy": 0.0,
+      "correct_cases": 0,
+      "cases": 3,
+      "case_structure_accuracy": 1.0
+    },
+    "empty_inputs": {
+      "accuracy": 1.0,
+      "correct_cases": 3,
+      "cases": 3,
+      "case_structure_accuracy": 1.0
+    }
+  },
+  "evidence_exact_match_accuracy": 0.7941176470588235,
+  "evidence_claims_compared": 34,
+  "false_positives_supported_class": [],
+  "false_negatives_supported_class": [
+    {
+      "id": "A03",
+      "category": "ambiguous_negation",
+      "claim": "Pavo approved the plan.",
+      "expected": "SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "reason": "In ordinary usage, not false affirms the underlying approval, despite containing a negation token.",
+      "expected_evidence": [
+        [
+          "It is not false that Pavo approved the plan.",
+          "supporting"
+        ]
+      ],
+      "observed_evidence": [
+        [
+          "It is not false that Pavo approved the plan.",
+          "contradicting"
+        ]
+      ]
+    }
+  ],
+  "incorrect_classifications": [
+    {
+      "id": "S03",
+      "category": "partial_support",
+      "claim": "Aster acquired Brim in Lisbon in 2020.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "reason": "The acquisition and year are supported, while the added location is not given.",
+      "expected_evidence": [
+        [
+          "Aster acquired Brim in 2020.",
+          "partially_supporting"
+        ]
+      ],
+      "observed_evidence": [
+        [
+          "Aster acquired Brim in 2020.",
+          "contradicting"
+        ]
+      ]
+    },
+    {
+      "id": "Q01",
+      "category": "missing_qualifiers",
+      "claim": "Luma has three offices in Bergen.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "reason": "The number of offices is supported, but the claimed city is missing from the source.",
+      "expected_evidence": [
+        [
+          "Luma has three offices.",
+          "partially_supporting"
+        ]
+      ],
+      "observed_evidence": [
+        [
+          "Luma has three offices.",
+          "contradicting"
+        ]
+      ]
+    },
+    {
+      "id": "Q02",
+      "category": "missing_qualifiers",
+      "claim": "The board selected Nilo as chair on September 9, 2024.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "reason": "The selection is supported; the added date is not present.",
+      "expected_evidence": [
+        [
+          "The board selected Nilo as chair.",
+          "partially_supporting"
+        ]
+      ],
+      "observed_evidence": [
+        [
+          "The board selected Nilo as chair.",
+          "contradicting"
+        ]
+      ]
+    },
+    {
+      "id": "Q03",
+      "category": "missing_qualifiers",
+      "claim": "Aster received funding for the archive from North Coast Fund.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "reason": "The funding is supported, but the claimed funder is not identified.",
+      "expected_evidence": [
+        [
+          "Aster received funding for the archive.",
+          "partially_supporting"
+        ]
+      ],
+      "observed_evidence": []
+    },
+    {
+      "id": "A01",
+      "category": "ambiguous_negation",
+      "claim": "Pavo reported the leak.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "reason": "Absence of evidence of failure does not establish that the report was made; the wording leaves the event unresolved.",
+      "expected_evidence": [
+        [
+          "There is no evidence that Pavo failed to report the leak.",
+          "partially_supporting"
+        ]
+      ],
+      "observed_evidence": [
+        [
+          "There is no evidence that Pavo failed to report the leak.",
+          "contradicting"
+        ]
+      ]
+    },
+    {
+      "id": "A02",
+      "category": "ambiguous_negation",
+      "claim": "The switch was active.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "reason": "The nested denial is difficult to scope and does not unambiguously establish the switch state.",
+      "expected_evidence": [
+        [
+          "Pavo denied that the switch was not active.",
+          "partially_supporting"
+        ]
+      ],
+      "observed_evidence": [
+        [
+          "Pavo denied that the switch was not active.",
+          "contradicting"
+        ]
+      ]
+    },
+    {
+      "id": "A03",
+      "category": "ambiguous_negation",
+      "claim": "Pavo approved the plan.",
+      "expected": "SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "reason": "In ordinary usage, not false affirms the underlying approval, despite containing a negation token.",
+      "expected_evidence": [
+        [
+          "It is not false that Pavo approved the plan.",
+          "supporting"
+        ]
+      ],
+      "observed_evidence": [
+        [
+          "It is not false that Pavo approved the plan.",
+          "contradicting"
+        ]
+      ]
+    }
+  ],
+  "claim_count_mismatches": [
+    {
+      "id": "N02",
+      "category": "numeric_mismatch",
+      "expected_count": 1,
+      "predicted_count": 2,
+      "predicted_claims": [
+        "Bex allocated 4.",
+        "5 billion credits to the archive."
+      ]
+    },
+    {
+      "id": "N03",
+      "category": "numeric_mismatch",
+      "expected_count": 1,
+      "predicted_count": 2,
+      "predicted_claims": [
+        "Kite has 8.",
+        "5 regional branches."
+      ]
+    },
+    {
+      "id": "S01",
+      "category": "partial_support",
+      "expected_count": 1,
+      "predicted_count": 2,
+      "predicted_claims": [
+        "Rhea opened the clinic in May after 8 p.",
+        "m."
+      ]
+    }
+  ],
+  "evidence_mismatches": [
+    {
+      "id": "S03",
+      "claim": "Aster acquired Brim in Lisbon in 2020.",
+      "expected_evidence": [
+        {
+          "text": "Aster acquired Brim in 2020.",
+          "kind": "partially_supporting",
+          "count": 1
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "Aster acquired Brim in 2020.",
+          "kind": "contradicting",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "Q01",
+      "claim": "Luma has three offices in Bergen.",
+      "expected_evidence": [
+        {
+          "text": "Luma has three offices.",
+          "kind": "partially_supporting",
+          "count": 1
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "Luma has three offices.",
+          "kind": "contradicting",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "claim": "The board selected Nilo as chair on September 9, 2024.",
+      "expected_evidence": [
+        {
+          "text": "The board selected Nilo as chair.",
+          "kind": "partially_supporting",
+          "count": 1
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "The board selected Nilo as chair.",
+          "kind": "contradicting",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "claim": "Aster received funding for the archive from North Coast Fund.",
+      "expected_evidence": [
+        {
+          "text": "Aster received funding for the archive.",
+          "kind": "partially_supporting",
+          "count": 1
+        }
+      ],
+      "observed_evidence": []
+    },
+    {
+      "id": "A01",
+      "claim": "Pavo reported the leak.",
+      "expected_evidence": [
+        {
+          "text": "There is no evidence that Pavo failed to report the leak.",
+          "kind": "partially_supporting",
+          "count": 1
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "There is no evidence that Pavo failed to report the leak.",
+          "kind": "contradicting",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "claim": "The switch was active.",
+      "expected_evidence": [
+        {
+          "text": "Pavo denied that the switch was not active.",
+          "kind": "partially_supporting",
+          "count": 1
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "Pavo denied that the switch was not active.",
+          "kind": "contradicting",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "claim": "Pavo approved the plan.",
+      "expected_evidence": [
+        {
+          "text": "It is not false that Pavo approved the plan.",
+          "kind": "supporting",
+          "count": 1
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "It is not false that Pavo approved the plan.",
+          "kind": "contradicting",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

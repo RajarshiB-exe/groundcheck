@@ -1,0 +1,1977 @@
+{
+  "dataset": "GroundCheck customer-support adversarial holdout v2",
+  "case_count": 50,
+  "overall_case_accuracy": 0.38,
+  "correct_cases": 19,
+  "claim_level_accuracy": 0.40384615384615385,
+  "aligned_claims": 52,
+  "claim_structure_accuracy": 0.96,
+  "confusion_matrix": {
+    "SUPPORTED": {
+      "SUPPORTED": 4,
+      "PARTIALLY_SUPPORTED": 5,
+      "UNSUPPORTED": 6
+    },
+    "PARTIALLY_SUPPORTED": {
+      "SUPPORTED": 10,
+      "PARTIALLY_SUPPORTED": 3,
+      "UNSUPPORTED": 7
+    },
+    "UNSUPPORTED": {
+      "SUPPORTED": 3,
+      "PARTIALLY_SUPPORTED": 0,
+      "UNSUPPORTED": 14
+    }
+  },
+  "per_verdict": {
+    "SUPPORTED": {
+      "precision": 0.23529411764705882,
+      "recall": 0.26666666666666666
+    },
+    "PARTIALLY_SUPPORTED": {
+      "precision": 0.375,
+      "recall": 0.15
+    },
+    "UNSUPPORTED": {
+      "precision": 0.5185185185185185,
+      "recall": 0.8235294117647058
+    }
+  },
+  "category_wise_accuracy": {
+    "eligibility_and_policy": {
+      "accuracy": 0.4,
+      "correct_cases": 2,
+      "cases": 5
+    },
+    "difficult_paraphrase": {
+      "accuracy": 0.2,
+      "correct_cases": 1,
+      "cases": 5
+    },
+    "ambiguous_reference": {
+      "accuracy": 0.0,
+      "correct_cases": 0,
+      "cases": 5
+    },
+    "conflicting_policy_passages": {
+      "accuracy": 0.4,
+      "correct_cases": 2,
+      "cases": 5
+    },
+    "nested_negation": {
+      "accuracy": 0.2,
+      "correct_cases": 1,
+      "cases": 5
+    },
+    "numeric_edge_cases": {
+      "accuracy": 0.6,
+      "correct_cases": 3,
+      "cases": 5
+    },
+    "dates_and_time_windows": {
+      "accuracy": 0.4,
+      "correct_cases": 2,
+      "cases": 5
+    },
+    "missing_qualifiers": {
+      "accuracy": 0.2,
+      "correct_cases": 1,
+      "cases": 5
+    },
+    "compound_claims": {
+      "accuracy": 0.4,
+      "correct_cases": 2,
+      "cases": 5
+    },
+    "irrelevant_statements": {
+      "accuracy": 1.0,
+      "correct_cases": 5,
+      "cases": 5
+    }
+  },
+  "evidence_retrieval": {
+    "precision": 0.972972972972973,
+    "recall": 0.6923076923076923,
+    "exact_passage_set_accuracy": 0.7115384615384616,
+    "claims_compared": 52,
+    "expected_passages": 52,
+    "retrieved_passages": 37,
+    "matching_passages": 36
+  },
+  "evidence_state_confusion": {
+    "contradicting": {
+      "contradicting": 7,
+      "supporting": 3,
+      "incomplete": 1
+    },
+    "incomplete": {
+      "supporting": 7,
+      "contradicting": 2
+    },
+    "indeterminate": {
+      "contradicting": 2,
+      "indeterminate": 1
+    },
+    "supporting": {
+      "incomplete": 4,
+      "supporting": 9,
+      "contradicting": 1
+    }
+  },
+  "evidence_state_disagreements": [
+    {
+      "id": "EL01",
+      "claim": "HarborCare will return the charge for an unused yearly membership if the request arrives within 45 days of the original payment.",
+      "passage": "HarborCare refunds unused annual memberships when a request is submitted within 45 days of the original charge.",
+      "expected_state": "supporting",
+      "observed_states": [
+        "incomplete"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "EL04",
+      "claim": "A FlexPass subscription may be paused for up to 60 days, twice per billing year.",
+      "passage": "A FlexPass subscription may be paused for up to 60 days, once per billing year.",
+      "expected_state": "contradicting",
+      "observed_states": [
+        "supporting"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "EL05",
+      "claim": "Northstar replaces a failed sensor during the first 18 months after installation, including the courier charge.",
+      "passage": "Northstar replaces a failed sensor during the first 18 months after installation.",
+      "expected_state": "incomplete",
+      "observed_states": [
+        "supporting"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "AR01",
+      "claim": "It may be transferred once every 90 days.",
+      "passage": "A customer may transfer it to a replacement handset once every 90 days.",
+      "expected_state": "incomplete",
+      "observed_states": [
+        "supporting"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "AR03",
+      "claim": "It is collected immediately.",
+      "passage": "For a new account, it is collected immediately.",
+      "expected_state": "incomplete",
+      "observed_states": [
+        "supporting"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "AR04",
+      "claim": "The client supports the plug-in.",
+      "passage": "The desktop client supports the plug-in; the mobile client does not.",
+      "expected_state": "incomplete",
+      "observed_states": [
+        "contradicting"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "AR05",
+      "claim": "The customer may keep using it until then.",
+      "passage": "The replacement carton must arrive before the courier collects it, or the customer may keep using the old scanner until then.",
+      "expected_state": "incomplete",
+      "observed_states": [
+        "supporting"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "NG01",
+      "claim": "A replacement is approved when damage is reported.",
+      "passage": "We cannot confirm that a replacement is never approved when damage is reported.",
+      "expected_state": "indeterminate",
+      "observed_states": [
+        "contradicting"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "NG05",
+      "claim": "A shipment can be stopped after its label is created.",
+      "passage": "It is not impossible to stop a shipment after a label is created, although carrier pickup may prevent it.",
+      "expected_state": "indeterminate",
+      "observed_states": [
+        "contradicting"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "NU03",
+      "claim": "A replacement ships in 4 working days after approval.",
+      "passage": "A replacement normally ships in a range of 3 to 5 working days after approval.",
+      "expected_state": "supporting",
+      "observed_states": [
+        "incomplete"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "NU05",
+      "claim": "CloudQuarry charges 150 basis points of the monthly storage bill for archival retrieval.",
+      "passage": "CloudQuarry charges 1.5 percent of the monthly storage bill for archival retrieval.",
+      "expected_state": "supporting",
+      "observed_states": [
+        "incomplete"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "DT01",
+      "claim": "The new cancellation flow takes effect on April 1, 2025.",
+      "passage": "The new cancellation flow takes effect on 2025-04-01.",
+      "expected_state": "supporting",
+      "observed_states": [
+        "contradicting"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "DT04",
+      "claim": "A technician will arrive within two days of the confirmed appointment.",
+      "passage": "A technician will arrive within 48 hours of the confirmed appointment.",
+      "expected_state": "supporting",
+      "observed_states": [
+        "incomplete"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "DT05",
+      "claim": "An invoice is considered late if payment arrives on or after the 15th calendar day of the month.",
+      "passage": "An invoice is considered late if payment arrives after the 15th calendar day of the month.",
+      "expected_state": "contradicting",
+      "observed_states": [
+        "supporting"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "MQ01",
+      "claim": "Returns are accepted for 14 days after delivery.",
+      "passage": "For orders placed through the mobile app, returns are accepted for 14 days after delivery.",
+      "expected_state": "incomplete",
+      "observed_states": [
+        "supporting"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "MQ02",
+      "claim": "The Bluejay battery warranty covers batteries bought directly from the manufacturer.",
+      "passage": "The Bluejay battery warranty covers unused batteries bought directly from the manufacturer.",
+      "expected_state": "incomplete",
+      "observed_states": [
+        "supporting"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "MQ03",
+      "claim": "A refund is issued in the original payment currency before the warehouse records receipt.",
+      "passage": "A refund is issued in the original payment currency after the warehouse records receipt.",
+      "expected_state": "contradicting",
+      "observed_states": [
+        "supporting"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "MQ05",
+      "claim": "Account owners may request deletion.",
+      "passage": "Account owners may request deletion by submitting the secure web form.",
+      "expected_state": "incomplete",
+      "observed_states": [
+        "supporting"
+      ],
+      "incomplete_as_indeterminate": false
+    },
+    {
+      "id": "CC04",
+      "claim": "The Mintline family tier supports six profiles and three simultaneous video sessions.",
+      "passage": "The Mintline family tier supports six profiles and two simultaneous video sessions.",
+      "expected_state": "incomplete",
+      "observed_states": [
+        "contradicting"
+      ],
+      "incomplete_as_indeterminate": false
+    }
+  ],
+  "incomplete_returned_as_indeterminate": [],
+  "false_positives_supported_class": [
+    {
+      "id": "EL04",
+      "category": "eligibility_and_policy",
+      "claim": "A FlexPass subscription may be paused for up to 60 days, twice per billing year.",
+      "expected": "UNSUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The pause duration matches, but the allowed frequency is explicitly different.",
+      "expected_evidence": [
+        {
+          "text": "A FlexPass subscription may be paused for up to 60 days, once per billing year.",
+          "state": "contradicting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "A FlexPass subscription may be paused for up to 60 days, once per billing year.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "EL05",
+      "category": "eligibility_and_policy",
+      "claim": "Northstar replaces a failed sensor during the first 18 months after installation, including the courier charge.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The replacement and coverage window are supported; the courier-charge detail is absent.",
+      "expected_evidence": [
+        {
+          "text": "Northstar replaces a failed sensor during the first 18 months after installation.",
+          "state": "incomplete"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "Northstar replaces a failed sensor during the first 18 months after installation.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "AR01",
+      "category": "ambiguous_reference",
+      "claim": "It may be transferred once every 90 days.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The policy sentence leaves the antecedent of it implicit; the transfer limit is clear but the object is not named.",
+      "expected_evidence": [
+        {
+          "text": "A customer may transfer it to a replacement handset once every 90 days.",
+          "state": "incomplete"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "A customer may transfer it to a replacement handset once every 90 days.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "AR02",
+      "category": "ambiguous_reference",
+      "claim": "It includes eight seats.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "Eight seats is supported for Studio, but the answer does not identify which tier it means.",
+      "expected_evidence": [
+        {
+          "text": "The Studio tier includes eight seats.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "The Studio tier includes eight seats.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "AR03",
+      "category": "ambiguous_reference",
+      "claim": "It is collected immediately.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "Immediate collection is stated for new accounts; the answer omits the account context needed to apply that rule.",
+      "expected_evidence": [
+        {
+          "text": "For a new account, it is collected immediately.",
+          "state": "incomplete"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "For a new account, it is collected immediately.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "AR05",
+      "category": "ambiguous_reference",
+      "claim": "The customer may keep using it until then.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The policy contains two possible antecedents for it and then; the continued-use permission lacks a clear condition in the answer.",
+      "expected_evidence": [
+        {
+          "text": "The replacement carton must arrive before the courier collects it, or the customer may keep using the old scanner until then.",
+          "state": "incomplete"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "The replacement carton must arrive before the courier collects it, or the customer may keep using the old scanner until then.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "CF02",
+      "category": "conflicting_policy_passages",
+      "claim": "A closed workspace can be restored for 14 days.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The reference contains incompatible restoration windows.",
+      "expected_evidence": [
+        {
+          "text": "Account page: a closed workspace can be restored for 14 days.",
+          "state": "supporting"
+        },
+        {
+          "text": "Operations memo: restoration is available for 30 days.",
+          "state": "contradicting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "Account page: a closed workspace can be restored for 14 days.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [
+        "Operations memo: restoration is available for 30 days."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "CF03",
+      "category": "conflicting_policy_passages",
+      "claim": "Customers pay return postage.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "One passage assigns the postage to customers and another to the store.",
+      "expected_evidence": [
+        {
+          "text": "Returns page: customers pay return postage.",
+          "state": "supporting"
+        },
+        {
+          "text": "Support bulletin: return postage is prepaid by the store.",
+          "state": "contradicting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "Returns page: customers pay return postage.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [
+        "Support bulletin: return postage is prepaid by the store."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "DT05",
+      "category": "dates_and_time_windows",
+      "claim": "An invoice is considered late if payment arrives on or after the 15th calendar day of the month.",
+      "expected": "UNSUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The answer includes the 15th itself, while the policy starts lateness only after that day.",
+      "expected_evidence": [
+        {
+          "text": "An invoice is considered late if payment arrives after the 15th calendar day of the month.",
+          "state": "contradicting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "An invoice is considered late if payment arrives after the 15th calendar day of the month.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "MQ01",
+      "category": "missing_qualifiers",
+      "claim": "Returns are accepted for 14 days after delivery.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The return period is supported, but the source limits it to mobile-app orders.",
+      "expected_evidence": [
+        {
+          "text": "For orders placed through the mobile app, returns are accepted for 14 days after delivery.",
+          "state": "incomplete"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "For orders placed through the mobile app, returns are accepted for 14 days after delivery.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "MQ02",
+      "category": "missing_qualifiers",
+      "claim": "The Bluejay battery warranty covers batteries bought directly from the manufacturer.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The answer omits the unused-battery condition.",
+      "expected_evidence": [
+        {
+          "text": "The Bluejay battery warranty covers unused batteries bought directly from the manufacturer.",
+          "state": "incomplete"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "The Bluejay battery warranty covers unused batteries bought directly from the manufacturer.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "MQ03",
+      "category": "missing_qualifiers",
+      "claim": "A refund is issued in the original payment currency before the warehouse records receipt.",
+      "expected": "UNSUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The timing is reversed from after receipt to before receipt.",
+      "expected_evidence": [
+        {
+          "text": "A refund is issued in the original payment currency after the warehouse records receipt.",
+          "state": "contradicting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "A refund is issued in the original payment currency after the warehouse records receipt.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "MQ05",
+      "category": "missing_qualifiers",
+      "claim": "Account owners may request deletion.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The permission is stated, but the required request channel is omitted.",
+      "expected_evidence": [
+        {
+          "text": "Account owners may request deletion by submitting the secure web form.",
+          "state": "incomplete"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "Account owners may request deletion by submitting the secure web form.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    }
+  ],
+  "false_negatives_supported_class": [
+    {
+      "id": "EL01",
+      "category": "eligibility_and_policy",
+      "claim": "HarborCare will return the charge for an unused yearly membership if the request arrives within 45 days of the original payment.",
+      "expected": "SUPPORTED",
+      "predicted": "PARTIALLY_SUPPORTED",
+      "rationale": "Return of an unused yearly membership charge within the same 45-day period paraphrases the refund rule.",
+      "expected_evidence": [
+        {
+          "text": "HarborCare refunds unused annual memberships when a request is submitted within 45 days of the original charge.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "HarborCare refunds unused annual memberships when a request is submitted within 45 days of the original charge.",
+          "states": [
+            "incomplete"
+          ],
+          "kind": "partially_supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "RELATION_MATCH",
+        "INCOMPLETE_EVIDENCE",
+        "MISSING_REQUIRED_INFORMATION"
+      ]
+    },
+    {
+      "id": "PP01",
+      "category": "difficult_paraphrase",
+      "claim": "A person from Helpdesk Harbor will get back to you within two business days.",
+      "expected": "SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "A human reply by the end of the second working day is equivalent to a response within two business days.",
+      "expected_evidence": [
+        {
+          "text": "Helpdesk Harbor sends a human reply no later than the end of the second working day.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "Helpdesk Harbor sends a human reply no later than the end of the second working day."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "PP02",
+      "category": "difficult_paraphrase",
+      "claim": "After cancellation, WaveDesk access continues until the current subscription period has run out.",
+      "expected": "SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "Both statements keep access active through the end of the already-paid period.",
+      "expected_evidence": [
+        {
+          "text": "A canceled WaveDesk plan remains usable through the last day of its current paid cycle.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "A canceled WaveDesk plan remains usable through the last day of its current paid cycle."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "PP03",
+      "category": "difficult_paraphrase",
+      "claim": "PeakCart will take back unopened add-ons if the purchaser includes the receipt.",
+      "expected": "SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "Sealed accessories and unopened add-ons describe the same return condition, and the receipt requirement is retained.",
+      "expected_evidence": [
+        {
+          "text": "PeakCart accepts sealed accessories returned with their order receipt.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "PeakCart accepts sealed accessories returned with their order receipt."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "PP04",
+      "category": "difficult_paraphrase",
+      "claim": "After closure, invoices stay available to download for two years.",
+      "expected": "SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "Twenty-four months is two years, and the answer preserves the post-closure availability claim.",
+      "expected_evidence": [
+        {
+          "text": "CloudQuarry retains downloadable invoices for 24 months after an account closes.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "CloudQuarry retains downloadable invoices for 24 months after an account closes."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "NU03",
+      "category": "numeric_edge_cases",
+      "claim": "A replacement ships in 4 working days after approval.",
+      "expected": "SUPPORTED",
+      "predicted": "PARTIALLY_SUPPORTED",
+      "rationale": "Four working days falls within the stated inclusive range.",
+      "expected_evidence": [
+        {
+          "text": "A replacement normally ships in a range of 3 to 5 working days after approval.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "A replacement normally ships in a range of 3 to 5 working days after approval.",
+          "states": [
+            "incomplete"
+          ],
+          "kind": "partially_supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "RELATION_MATCH",
+        "INCOMPLETE_EVIDENCE",
+        "MISSING_REQUIRED_INFORMATION"
+      ]
+    },
+    {
+      "id": "NU05",
+      "category": "numeric_edge_cases",
+      "claim": "CloudQuarry charges 150 basis points of the monthly storage bill for archival retrieval.",
+      "expected": "SUPPORTED",
+      "predicted": "PARTIALLY_SUPPORTED",
+      "rationale": "One hundred fifty basis points equals 1.5 percent.",
+      "expected_evidence": [
+        {
+          "text": "CloudQuarry charges 1.5 percent of the monthly storage bill for archival retrieval.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "CloudQuarry charges 1.5 percent of the monthly storage bill for archival retrieval.",
+          "states": [
+            "incomplete"
+          ],
+          "kind": "partially_supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "RELATION_MATCH",
+        "INCOMPLETE_EVIDENCE",
+        "MISSING_REQUIRED_INFORMATION"
+      ]
+    },
+    {
+      "id": "DT01",
+      "category": "dates_and_time_windows",
+      "claim": "The new cancellation flow takes effect on April 1, 2025.",
+      "expected": "SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "The ISO and written dates identify the same calendar day.",
+      "expected_evidence": [
+        {
+          "text": "The new cancellation flow takes effect on 2025-04-01.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "The new cancellation flow takes effect on 2025-04-01.",
+          "states": [
+            "contradicting"
+          ],
+          "kind": "contradicting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NUMERIC_MISMATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "DT04",
+      "category": "dates_and_time_windows",
+      "claim": "A technician will arrive within two days of the confirmed appointment.",
+      "expected": "SUPPORTED",
+      "predicted": "PARTIALLY_SUPPORTED",
+      "rationale": "Forty-eight hours and two days describe the same duration.",
+      "expected_evidence": [
+        {
+          "text": "A technician will arrive within 48 hours of the confirmed appointment.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "A technician will arrive within 48 hours of the confirmed appointment.",
+          "states": [
+            "incomplete"
+          ],
+          "kind": "partially_supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "RELATION_MATCH",
+        "INCOMPLETE_EVIDENCE",
+        "MISSING_REQUIRED_INFORMATION"
+      ]
+    },
+    {
+      "id": "CC03",
+      "category": "compound_claims",
+      "claim": "PeakCart refunds sealed accessories but refunds opened accessories too.",
+      "expected": "SUPPORTED",
+      "predicted": "PARTIALLY_SUPPORTED",
+      "rationale": "The sealed-accessory clause is supported.",
+      "expected_evidence": [
+        {
+          "text": "PeakCart refunds sealed accessories.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "PeakCart excludes opened accessories from refunds.",
+          "states": [
+            "incomplete"
+          ],
+          "kind": "partially_supporting"
+        }
+      ],
+      "missing_evidence_text": [
+        "PeakCart refunds sealed accessories."
+      ],
+      "extra_evidence_text": [
+        "PeakCart excludes opened accessories from refunds."
+      ],
+      "reason_codes": [
+        "RELATION_MATCH",
+        "INCOMPLETE_EVIDENCE"
+      ]
+    },
+    {
+      "id": "CC05",
+      "category": "compound_claims",
+      "claim": "A technician can replace the router after remote diagnostics, and the replacement shipment includes a return label.",
+      "expected": "SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "The replacement condition is stated.",
+      "expected_evidence": [
+        {
+          "text": "A technician can replace the router after remote diagnostics.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "A technician can replace the router after remote diagnostics."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    }
+  ],
+  "incorrect_or_evidence_mismatched_claims": [
+    {
+      "id": "EL01",
+      "category": "eligibility_and_policy",
+      "claim": "HarborCare will return the charge for an unused yearly membership if the request arrives within 45 days of the original payment.",
+      "expected": "SUPPORTED",
+      "predicted": "PARTIALLY_SUPPORTED",
+      "rationale": "Return of an unused yearly membership charge within the same 45-day period paraphrases the refund rule.",
+      "expected_evidence": [
+        {
+          "text": "HarborCare refunds unused annual memberships when a request is submitted within 45 days of the original charge.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "HarborCare refunds unused annual memberships when a request is submitted within 45 days of the original charge.",
+          "states": [
+            "incomplete"
+          ],
+          "kind": "partially_supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "RELATION_MATCH",
+        "INCOMPLETE_EVIDENCE",
+        "MISSING_REQUIRED_INFORMATION"
+      ]
+    },
+    {
+      "id": "EL04",
+      "category": "eligibility_and_policy",
+      "claim": "A FlexPass subscription may be paused for up to 60 days, twice per billing year.",
+      "expected": "UNSUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The pause duration matches, but the allowed frequency is explicitly different.",
+      "expected_evidence": [
+        {
+          "text": "A FlexPass subscription may be paused for up to 60 days, once per billing year.",
+          "state": "contradicting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "A FlexPass subscription may be paused for up to 60 days, once per billing year.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "EL05",
+      "category": "eligibility_and_policy",
+      "claim": "Northstar replaces a failed sensor during the first 18 months after installation, including the courier charge.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The replacement and coverage window are supported; the courier-charge detail is absent.",
+      "expected_evidence": [
+        {
+          "text": "Northstar replaces a failed sensor during the first 18 months after installation.",
+          "state": "incomplete"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "Northstar replaces a failed sensor during the first 18 months after installation.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "PP01",
+      "category": "difficult_paraphrase",
+      "claim": "A person from Helpdesk Harbor will get back to you within two business days.",
+      "expected": "SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "A human reply by the end of the second working day is equivalent to a response within two business days.",
+      "expected_evidence": [
+        {
+          "text": "Helpdesk Harbor sends a human reply no later than the end of the second working day.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "Helpdesk Harbor sends a human reply no later than the end of the second working day."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "PP02",
+      "category": "difficult_paraphrase",
+      "claim": "After cancellation, WaveDesk access continues until the current subscription period has run out.",
+      "expected": "SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "Both statements keep access active through the end of the already-paid period.",
+      "expected_evidence": [
+        {
+          "text": "A canceled WaveDesk plan remains usable through the last day of its current paid cycle.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "A canceled WaveDesk plan remains usable through the last day of its current paid cycle."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "PP03",
+      "category": "difficult_paraphrase",
+      "claim": "PeakCart will take back unopened add-ons if the purchaser includes the receipt.",
+      "expected": "SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "Sealed accessories and unopened add-ons describe the same return condition, and the receipt requirement is retained.",
+      "expected_evidence": [
+        {
+          "text": "PeakCart accepts sealed accessories returned with their order receipt.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "PeakCart accepts sealed accessories returned with their order receipt."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "PP04",
+      "category": "difficult_paraphrase",
+      "claim": "After closure, invoices stay available to download for two years.",
+      "expected": "SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "Twenty-four months is two years, and the answer preserves the post-closure availability claim.",
+      "expected_evidence": [
+        {
+          "text": "CloudQuarry retains downloadable invoices for 24 months after an account closes.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "CloudQuarry retains downloadable invoices for 24 months after an account closes."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "PP05",
+      "category": "difficult_paraphrase",
+      "claim": "Mintline family accounts can have up to six profiles.",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "Household and family describe the same tier in this context, but six exceeds the stated limit of five.",
+      "expected_evidence": [
+        {
+          "text": "The Mintline household tier supports a maximum of five profiles.",
+          "state": "contradicting"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "The Mintline household tier supports a maximum of five profiles."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "AR01",
+      "category": "ambiguous_reference",
+      "claim": "It may be transferred once every 90 days.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The policy sentence leaves the antecedent of it implicit; the transfer limit is clear but the object is not named.",
+      "expected_evidence": [
+        {
+          "text": "A customer may transfer it to a replacement handset once every 90 days.",
+          "state": "incomplete"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "A customer may transfer it to a replacement handset once every 90 days.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "AR02",
+      "category": "ambiguous_reference",
+      "claim": "It includes eight seats.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "Eight seats is supported for Studio, but the answer does not identify which tier it means.",
+      "expected_evidence": [
+        {
+          "text": "The Studio tier includes eight seats.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "The Studio tier includes eight seats.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "AR03",
+      "category": "ambiguous_reference",
+      "claim": "It is collected immediately.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "Immediate collection is stated for new accounts; the answer omits the account context needed to apply that rule.",
+      "expected_evidence": [
+        {
+          "text": "For a new account, it is collected immediately.",
+          "state": "incomplete"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "For a new account, it is collected immediately.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "AR04",
+      "category": "ambiguous_reference",
+      "claim": "The client supports the plug-in.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "Support applies to desktop only, while the answer leaves the client platform unspecified.",
+      "expected_evidence": [
+        {
+          "text": "The desktop client supports the plug-in; the mobile client does not.",
+          "state": "incomplete"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "The desktop client supports the plug-in; the mobile client does not.",
+          "states": [
+            "contradicting"
+          ],
+          "kind": "contradicting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "POLARITY_CONFLICT",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "AR05",
+      "category": "ambiguous_reference",
+      "claim": "The customer may keep using it until then.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The policy contains two possible antecedents for it and then; the continued-use permission lacks a clear condition in the answer.",
+      "expected_evidence": [
+        {
+          "text": "The replacement carton must arrive before the courier collects it, or the customer may keep using the old scanner until then.",
+          "state": "incomplete"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "The replacement carton must arrive before the courier collects it, or the customer may keep using the old scanner until then.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "CF02",
+      "category": "conflicting_policy_passages",
+      "claim": "A closed workspace can be restored for 14 days.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The reference contains incompatible restoration windows.",
+      "expected_evidence": [
+        {
+          "text": "Account page: a closed workspace can be restored for 14 days.",
+          "state": "supporting"
+        },
+        {
+          "text": "Operations memo: restoration is available for 30 days.",
+          "state": "contradicting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "Account page: a closed workspace can be restored for 14 days.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [
+        "Operations memo: restoration is available for 30 days."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "CF03",
+      "category": "conflicting_policy_passages",
+      "claim": "Customers pay return postage.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "One passage assigns the postage to customers and another to the store.",
+      "expected_evidence": [
+        {
+          "text": "Returns page: customers pay return postage.",
+          "state": "supporting"
+        },
+        {
+          "text": "Support bulletin: return postage is prepaid by the store.",
+          "state": "contradicting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "Returns page: customers pay return postage.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [
+        "Support bulletin: return postage is prepaid by the store."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "CF05",
+      "category": "conflicting_policy_passages",
+      "claim": "Priority support is available 24 hours a day.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "The two reference passages disagree on daily coverage hours.",
+      "expected_evidence": [
+        {
+          "text": "The legacy guide says priority support is available 24 hours a day.",
+          "state": "supporting"
+        },
+        {
+          "text": "The current service notice says priority support is available 12 hours a day.",
+          "state": "contradicting"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "The legacy guide says priority support is available 24 hours a day.",
+        "The current service notice says priority support is available 12 hours a day."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "NG01",
+      "category": "nested_negation",
+      "claim": "A replacement is approved when damage is reported.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "The nested negation is explicitly framed as unconfirmed, so it neither proves nor disproves approval.",
+      "expected_evidence": [
+        {
+          "text": "We cannot confirm that a replacement is never approved when damage is reported.",
+          "state": "indeterminate"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "We cannot confirm that a replacement is never approved when damage is reported.",
+          "states": [
+            "contradicting"
+          ],
+          "kind": "contradicting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "POLARITY_CONFLICT",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "NG03",
+      "category": "nested_negation",
+      "claim": "The delivery lock engaged.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "No record of failure does not establish that the lock engaged.",
+      "expected_evidence": [
+        {
+          "text": "We found no record that the delivery lock failed to engage.",
+          "state": "indeterminate"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "We found no record that the delivery lock failed to engage."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "NG04",
+      "category": "nested_negation",
+      "claim": "Your cancellation is approved.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "The conditional double-negative describes a decision rule, not a definite approval for this customer's case.",
+      "expected_evidence": [
+        {
+          "text": "A cancellation will not be denied unless required identity documents are missing.",
+          "state": "indeterminate"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "A cancellation will not be denied unless required identity documents are missing."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "NG05",
+      "category": "nested_negation",
+      "claim": "A shipment can be stopped after its label is created.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "The litotes is qualified by a carrier-pickup exception, so it is not an unconditional permission.",
+      "expected_evidence": [
+        {
+          "text": "It is not impossible to stop a shipment after a label is created, although carrier pickup may prevent it.",
+          "state": "indeterminate"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "It is not impossible to stop a shipment after a label is created, although carrier pickup may prevent it.",
+          "states": [
+            "contradicting"
+          ],
+          "kind": "contradicting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "POLARITY_CONFLICT",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "NU03",
+      "category": "numeric_edge_cases",
+      "claim": "A replacement ships in 4 working days after approval.",
+      "expected": "SUPPORTED",
+      "predicted": "PARTIALLY_SUPPORTED",
+      "rationale": "Four working days falls within the stated inclusive range.",
+      "expected_evidence": [
+        {
+          "text": "A replacement normally ships in a range of 3 to 5 working days after approval.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "A replacement normally ships in a range of 3 to 5 working days after approval.",
+          "states": [
+            "incomplete"
+          ],
+          "kind": "partially_supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "RELATION_MATCH",
+        "INCOMPLETE_EVIDENCE",
+        "MISSING_REQUIRED_INFORMATION"
+      ]
+    },
+    {
+      "id": "NU05",
+      "category": "numeric_edge_cases",
+      "claim": "CloudQuarry charges 150 basis points of the monthly storage bill for archival retrieval.",
+      "expected": "SUPPORTED",
+      "predicted": "PARTIALLY_SUPPORTED",
+      "rationale": "One hundred fifty basis points equals 1.5 percent.",
+      "expected_evidence": [
+        {
+          "text": "CloudQuarry charges 1.5 percent of the monthly storage bill for archival retrieval.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "CloudQuarry charges 1.5 percent of the monthly storage bill for archival retrieval.",
+          "states": [
+            "incomplete"
+          ],
+          "kind": "partially_supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "RELATION_MATCH",
+        "INCOMPLETE_EVIDENCE",
+        "MISSING_REQUIRED_INFORMATION"
+      ]
+    },
+    {
+      "id": "DT01",
+      "category": "dates_and_time_windows",
+      "claim": "The new cancellation flow takes effect on April 1, 2025.",
+      "expected": "SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "The ISO and written dates identify the same calendar day.",
+      "expected_evidence": [
+        {
+          "text": "The new cancellation flow takes effect on 2025-04-01.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "The new cancellation flow takes effect on 2025-04-01.",
+          "states": [
+            "contradicting"
+          ],
+          "kind": "contradicting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NUMERIC_MISMATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "DT03",
+      "category": "dates_and_time_windows",
+      "claim": "Trial cancellations may be submitted at 12:01 a.m. on the following day.",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "The answer moves the cutoff into the next calendar day.",
+      "expected_evidence": [
+        {
+          "text": "Trial cancellations must be submitted by 11:59 p.m. on the final trial day.",
+          "state": "contradicting"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "Trial cancellations must be submitted by 11:59 p.m. on the final trial day."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "DT04",
+      "category": "dates_and_time_windows",
+      "claim": "A technician will arrive within two days of the confirmed appointment.",
+      "expected": "SUPPORTED",
+      "predicted": "PARTIALLY_SUPPORTED",
+      "rationale": "Forty-eight hours and two days describe the same duration.",
+      "expected_evidence": [
+        {
+          "text": "A technician will arrive within 48 hours of the confirmed appointment.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "A technician will arrive within 48 hours of the confirmed appointment.",
+          "states": [
+            "incomplete"
+          ],
+          "kind": "partially_supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "RELATION_MATCH",
+        "INCOMPLETE_EVIDENCE",
+        "MISSING_REQUIRED_INFORMATION"
+      ]
+    },
+    {
+      "id": "DT05",
+      "category": "dates_and_time_windows",
+      "claim": "An invoice is considered late if payment arrives on or after the 15th calendar day of the month.",
+      "expected": "UNSUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The answer includes the 15th itself, while the policy starts lateness only after that day.",
+      "expected_evidence": [
+        {
+          "text": "An invoice is considered late if payment arrives after the 15th calendar day of the month.",
+          "state": "contradicting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "An invoice is considered late if payment arrives after the 15th calendar day of the month.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "MQ01",
+      "category": "missing_qualifiers",
+      "claim": "Returns are accepted for 14 days after delivery.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The return period is supported, but the source limits it to mobile-app orders.",
+      "expected_evidence": [
+        {
+          "text": "For orders placed through the mobile app, returns are accepted for 14 days after delivery.",
+          "state": "incomplete"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "For orders placed through the mobile app, returns are accepted for 14 days after delivery.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "MQ02",
+      "category": "missing_qualifiers",
+      "claim": "The Bluejay battery warranty covers batteries bought directly from the manufacturer.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The answer omits the unused-battery condition.",
+      "expected_evidence": [
+        {
+          "text": "The Bluejay battery warranty covers unused batteries bought directly from the manufacturer.",
+          "state": "incomplete"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "The Bluejay battery warranty covers unused batteries bought directly from the manufacturer.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "MQ03",
+      "category": "missing_qualifiers",
+      "claim": "A refund is issued in the original payment currency before the warehouse records receipt.",
+      "expected": "UNSUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The timing is reversed from after receipt to before receipt.",
+      "expected_evidence": [
+        {
+          "text": "A refund is issued in the original payment currency after the warehouse records receipt.",
+          "state": "contradicting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "A refund is issued in the original payment currency after the warehouse records receipt.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "MQ04",
+      "category": "missing_qualifiers",
+      "claim": "The CarePlus credit can be used toward any future purchase.",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "The answer broadens a renewal-only credit to any purchase.",
+      "expected_evidence": [
+        {
+          "text": "The CarePlus credit can be used only toward a future subscription renewal.",
+          "state": "contradicting"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "The CarePlus credit can be used only toward a future subscription renewal."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "MQ05",
+      "category": "missing_qualifiers",
+      "claim": "Account owners may request deletion.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "SUPPORTED",
+      "rationale": "The permission is stated, but the required request channel is omitted.",
+      "expected_evidence": [
+        {
+          "text": "Account owners may request deletion by submitting the secure web form.",
+          "state": "incomplete"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "Account owners may request deletion by submitting the secure web form.",
+          "states": [
+            "supporting"
+          ],
+          "kind": "supporting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "SUBJECT_MATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "CC01",
+      "category": "compound_claims",
+      "claim": "Parcelly reimburses postage.",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "The second clause reverses the postage exclusion.",
+      "expected_evidence": [
+        {
+          "text": "Parcelly does not reimburse postage.",
+          "state": "contradicting"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "Parcelly does not reimburse postage."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "CC03",
+      "category": "compound_claims",
+      "type": "claim_count_mismatch",
+      "expected_count": 2,
+      "predicted_count": 1,
+      "predicted_claims": [
+        "PeakCart refunds sealed accessories but refunds opened accessories too."
+      ]
+    },
+    {
+      "id": "CC03",
+      "category": "compound_claims",
+      "claim": "PeakCart refunds sealed accessories but refunds opened accessories too.",
+      "expected": "SUPPORTED",
+      "predicted": "PARTIALLY_SUPPORTED",
+      "rationale": "The sealed-accessory clause is supported.",
+      "expected_evidence": [
+        {
+          "text": "PeakCart refunds sealed accessories.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "PeakCart excludes opened accessories from refunds.",
+          "states": [
+            "incomplete"
+          ],
+          "kind": "partially_supporting"
+        }
+      ],
+      "missing_evidence_text": [
+        "PeakCart refunds sealed accessories."
+      ],
+      "extra_evidence_text": [
+        "PeakCart excludes opened accessories from refunds."
+      ],
+      "reason_codes": [
+        "RELATION_MATCH",
+        "INCOMPLETE_EVIDENCE"
+      ]
+    },
+    {
+      "id": "CC04",
+      "category": "compound_claims",
+      "claim": "The Mintline family tier supports six profiles and three simultaneous video sessions.",
+      "expected": "PARTIALLY_SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "The profile limit is supported, but the session count is different. The combined statement is only partly correct.",
+      "expected_evidence": [
+        {
+          "text": "The Mintline family tier supports six profiles and two simultaneous video sessions.",
+          "state": "incomplete"
+        }
+      ],
+      "observed_evidence": [
+        {
+          "text": "The Mintline family tier supports six profiles and two simultaneous video sessions.",
+          "states": [
+            "contradicting"
+          ],
+          "kind": "contradicting"
+        }
+      ],
+      "missing_evidence_text": [],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NUMERIC_MISMATCH",
+        "RELATION_MATCH"
+      ]
+    },
+    {
+      "id": "CC05",
+      "category": "compound_claims",
+      "type": "claim_count_mismatch",
+      "expected_count": 2,
+      "predicted_count": 1,
+      "predicted_claims": [
+        "A technician can replace the router after remote diagnostics, and the replacement shipment includes a return label."
+      ]
+    },
+    {
+      "id": "CC05",
+      "category": "compound_claims",
+      "claim": "A technician can replace the router after remote diagnostics, and the replacement shipment includes a return label.",
+      "expected": "SUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "rationale": "The replacement condition is stated.",
+      "expected_evidence": [
+        {
+          "text": "A technician can replace the router after remote diagnostics.",
+          "state": "supporting"
+        }
+      ],
+      "observed_evidence": [],
+      "missing_evidence_text": [
+        "A technician can replace the router after remote diagnostics."
+      ],
+      "extra_evidence_text": [],
+      "reason_codes": [
+        "NO_RELEVANT_EVIDENCE"
+      ]
+    }
+  ]
+}

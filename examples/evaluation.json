@@ -1,0 +1,13 @@
+{
+  "cases": [
+    {"name": "direct support", "reference": "Acme launched Atlas in 2022.", "answer": "Acme launched Atlas in 2022.", "expected": ["SUPPORTED"]},
+    {"name": "simple paraphrase", "reference": "Acme founded Atlas in 2022.", "answer": "Acme established Atlas in 2022.", "expected": ["SUPPORTED"]},
+    {"name": "contradictory year", "reference": "Acme launched Atlas in 2022.", "answer": "Acme launched Atlas in 2023.", "expected": ["UNSUPPORTED"]},
+    {"name": "negation conflict", "reference": "Acme launched Atlas.", "answer": "Acme did not launch Atlas.", "expected": ["UNSUPPORTED"]},
+    {"name": "partial detail", "reference": "Acme launched Atlas.", "answer": "Acme launched Atlas in 2022.", "expected": ["PARTIALLY_SUPPORTED"]},
+    {"name": "irrelevant claim", "reference": "Acme launched Atlas.", "answer": "The moon is made of cheese.", "expected": ["UNSUPPORTED"]},
+    {"name": "mixed independent evidence", "reference": "Acme launched Atlas. Acme did not launch Atlas.", "answer": "Acme launched Atlas.", "expected": ["PARTIALLY_SUPPORTED"]},
+    {"name": "separate contrast claims", "reference": "Acme launched Atlas in 2022. Beta acquired Nova in 2021.", "answer": "Acme launched Atlas in 2022 but Beta acquired Nova in 2021.", "expected": ["SUPPORTED", "SUPPORTED"]},
+    {"name": "entity conflict", "reference": "Beta launched Atlas.", "answer": "Acme launched Atlas.", "expected": ["UNSUPPORTED"]}
+  ]
+}

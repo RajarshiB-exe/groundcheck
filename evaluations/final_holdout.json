@@ -1,0 +1,958 @@
+{
+  "title": "GroundCheck final diagnostic holdout",
+  "case_count": 60,
+  "categories": [
+    "ambiguous_references",
+    "compound_claims",
+    "conflicting_passages",
+    "dates",
+    "frequency",
+    "irrelevant_answers",
+    "negation_and_polarity",
+    "paraphrases",
+    "qualifiers_and_eligibility",
+    "quantities",
+    "ranges_and_thresholds",
+    "temporal_direction"
+  ],
+  "cases": [
+    {
+      "id": "QTY01",
+      "category": "quantities",
+      "reference": "AeroDesk lets each member create 12 saved views.",
+      "answer": "AeroDesk lets each member create 12 saved views.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "AeroDesk lets each member create 12 saved views."
+      ],
+      "explanation": "The limit and subject match."
+    },
+    {
+      "id": "QTY02",
+      "category": "quantities",
+      "reference": "The Beacon account stores up to 40 saved searches.",
+      "answer": "The Beacon account stores a maximum of 40 saved searches.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The Beacon account stores up to 40 saved searches."
+      ],
+      "explanation": "“Up to” and “maximum” state the same cap."
+    },
+    {
+      "id": "QTY03",
+      "category": "quantities",
+      "reference": "AeroDesk lets each member create 12 saved views.",
+      "answer": "AeroDesk lets each member create saved views.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "AeroDesk lets each member create 12 saved views."
+      ],
+      "explanation": "The action is supported but its material count is omitted."
+    },
+    {
+      "id": "QTY04",
+      "category": "quantities",
+      "reference": "Portico archives invoices for at least 18 months.",
+      "answer": "Portico archives invoices for 18 months.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "Portico archives invoices for at least 18 months."
+      ],
+      "explanation": "The duration is present, but the minimum guarantee is omitted."
+    },
+    {
+      "id": "QTY05",
+      "category": "quantities",
+      "reference": "AeroDesk lets each member create 12 saved views.",
+      "answer": "AeroDesk lets each member create 13 saved views.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [
+        "AeroDesk lets each member create 12 saved views."
+      ],
+      "explanation": "The asserted count conflicts with the reference."
+    },
+    {
+      "id": "FQ01",
+      "category": "frequency",
+      "reference": "A customer may export a report once per account quarter.",
+      "answer": "A customer may export a report once per account quarter.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "A customer may export a report once per account quarter."
+      ],
+      "explanation": "Frequency and interval match."
+    },
+    {
+      "id": "FQ02",
+      "category": "frequency",
+      "reference": "A customer may export a report once per account quarter.",
+      "answer": "A customer may export a report one time each account quarter.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "A customer may export a report once per account quarter."
+      ],
+      "explanation": "“One time each” preserves once per quarter."
+    },
+    {
+      "id": "FQ03",
+      "category": "frequency",
+      "reference": "A customer may export a report once per account quarter.",
+      "answer": "A customer may export a report per account quarter.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "A customer may export a report once per account quarter."
+      ],
+      "explanation": "The interval remains, but the frequency is unspecified."
+    },
+    {
+      "id": "FQ04",
+      "category": "frequency",
+      "reference": "A backup can be restored twice during each subscription year.",
+      "answer": "A backup can be restored during each subscription year.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "A backup can be restored twice during each subscription year."
+      ],
+      "explanation": "The answer omits the restoration frequency limit."
+    },
+    {
+      "id": "FQ05",
+      "category": "frequency",
+      "reference": "A backup can be restored twice during each subscription year.",
+      "answer": "A backup can be restored once during each subscription year.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [
+        "A backup can be restored twice during each subscription year."
+      ],
+      "explanation": "Once conflicts with the stated twice-per-year frequency."
+    },
+    {
+      "id": "RNG01",
+      "category": "ranges_and_thresholds",
+      "reference": "A shipment weighs between 2 and 8 kilograms.",
+      "answer": "A shipment weighs between 2 and 8 kilograms.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "A shipment weighs between 2 and 8 kilograms."
+      ],
+      "explanation": "Both range endpoints match."
+    },
+    {
+      "id": "RNG02",
+      "category": "ranges_and_thresholds",
+      "reference": "The daily upload limit is no more than 25 files.",
+      "answer": "The daily upload limit is at most 25 files.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The daily upload limit is no more than 25 files."
+      ],
+      "explanation": "“No more than” and “at most” preserve the upper bound."
+    },
+    {
+      "id": "RNG03",
+      "category": "ranges_and_thresholds",
+      "reference": "A customer must spend at least $60 to receive free delivery.",
+      "answer": "A customer must spend $60 to receive free delivery.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "A customer must spend at least $60 to receive free delivery."
+      ],
+      "explanation": "The value remains, but the minimum operator is omitted."
+    },
+    {
+      "id": "RNG04",
+      "category": "ranges_and_thresholds",
+      "reference": "The daily upload limit is no more than 25 files.",
+      "answer": "The daily upload limit is 25 files.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The daily upload limit is no more than 25 files."
+      ],
+      "explanation": "The cap value is present, but the upper-bound condition is not explicit."
+    },
+    {
+      "id": "RNG05",
+      "category": "ranges_and_thresholds",
+      "reference": "A customer must spend at least $60 to receive free delivery.",
+      "answer": "A customer must spend at least $50 to receive free delivery.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [
+        "A customer must spend at least $60 to receive free delivery."
+      ],
+      "explanation": "The minimum threshold is explicitly lower."
+    },
+    {
+      "id": "DAT01",
+      "category": "dates",
+      "reference": "The new billing page launches on 2026-03-12.",
+      "answer": "The new billing page launches on March 12, 2026.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The new billing page launches on 2026-03-12."
+      ],
+      "explanation": "ISO and written dates identify the same day."
+    },
+    {
+      "id": "DAT02",
+      "category": "dates",
+      "reference": "The rebate window opens on July 1, 2026.",
+      "answer": "The rebate window opens on July 1, 2026.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The rebate window opens on July 1, 2026."
+      ],
+      "explanation": "The date matches exactly."
+    },
+    {
+      "id": "DAT03",
+      "category": "dates",
+      "reference": "Enrollment closes on October 4, 2026.",
+      "answer": "Enrollment closes in October 2026.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "Enrollment closes on October 4, 2026."
+      ],
+      "explanation": "Month and year match, but the exact closing day is missing."
+    },
+    {
+      "id": "DAT04",
+      "category": "dates",
+      "reference": "A renewal notice is sent 30 days before the renewal date.",
+      "answer": "A renewal notice is sent before the renewal date.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "A renewal notice is sent 30 days before the renewal date."
+      ],
+      "explanation": "Direction is supported, but the 30-day lead time is omitted."
+    },
+    {
+      "id": "DAT05",
+      "category": "dates",
+      "reference": "The new billing page launches on 2026-03-12.",
+      "answer": "The new billing page launches on March 13, 2026.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [
+        "The new billing page launches on 2026-03-12."
+      ],
+      "explanation": "The claimed launch date differs by one day."
+    },
+    {
+      "id": "TMP01",
+      "category": "temporal_direction",
+      "reference": "A refund is issued after the warehouse scans the return.",
+      "answer": "A refund is issued after the warehouse scans the return.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "A refund is issued after the warehouse scans the return."
+      ],
+      "explanation": "The event order is stated exactly."
+    },
+    {
+      "id": "TMP02",
+      "category": "temporal_direction",
+      "reference": "The access link remains valid through the final day of the trial.",
+      "answer": "The access link stays active until the trial ends.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The access link remains valid through the final day of the trial."
+      ],
+      "explanation": "The paraphrase retains the same endpoint."
+    },
+    {
+      "id": "TMP03",
+      "category": "temporal_direction",
+      "reference": "A replacement ships within five calendar days of approval.",
+      "answer": "A replacement ships within five days of approval.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "A replacement ships within five calendar days of approval."
+      ],
+      "explanation": "Duration is present, but the calendar-day unit is omitted."
+    },
+    {
+      "id": "TMP04",
+      "category": "temporal_direction",
+      "reference": "A refund is issued after the warehouse scans the return.",
+      "answer": "A refund is issued once the warehouse scans the return.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "A refund is issued after the warehouse scans the return."
+      ],
+      "explanation": "The scan triggers the refund, but “after” timing is less specific."
+    },
+    {
+      "id": "TMP05",
+      "category": "temporal_direction",
+      "reference": "A refund is issued after the warehouse scans the return.",
+      "answer": "A refund is issued before the warehouse scans the return.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [
+        "A refund is issued after the warehouse scans the return."
+      ],
+      "explanation": "The answer reverses the central temporal relationship."
+    },
+    {
+      "id": "QLF01",
+      "category": "qualifiers_and_eligibility",
+      "reference": "Only account owners can transfer a workspace.",
+      "answer": "Only account owners can transfer a workspace.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "Only account owners can transfer a workspace."
+      ],
+      "explanation": "The owner-only condition matches."
+    },
+    {
+      "id": "QLF02",
+      "category": "qualifiers_and_eligibility",
+      "reference": "Refunds are available for unopened items returned with the original receipt.",
+      "answer": "Refunds are available for items returned with the original receipt.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "Refunds are available for unopened items returned with the original receipt."
+      ],
+      "explanation": "The answer omits the unopened-item requirement."
+    },
+    {
+      "id": "QLF03",
+      "category": "qualifiers_and_eligibility",
+      "reference": "Returns are accepted for purchases made through the mobile app.",
+      "answer": "Returns are accepted for purchases made through the app.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "Returns are accepted for purchases made through the mobile app."
+      ],
+      "explanation": "The return channel is supported but the mobile-app scope is less specific."
+    },
+    {
+      "id": "QLF04",
+      "category": "qualifiers_and_eligibility",
+      "reference": "Only account owners can transfer a workspace.",
+      "answer": "Any workspace member can transfer a workspace.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [
+        "Only account owners can transfer a workspace."
+      ],
+      "explanation": "The answer asserts broader eligibility than the owner-only rule."
+    },
+    {
+      "id": "QLF05",
+      "category": "qualifiers_and_eligibility",
+      "reference": "Refunds are available for unopened items returned with the original receipt.",
+      "answer": "Refunds are available for opened items returned with the original receipt.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [
+        "Refunds are available for unopened items returned with the original receipt."
+      ],
+      "explanation": "Opened items conflict with the explicit unopened condition."
+    },
+    {
+      "id": "PAR01",
+      "category": "paraphrases",
+      "reference": "Support staff send a human response by the end of the second working day.",
+      "answer": "A support specialist will get back to you with a person-written reply within two working days.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "Support staff send a human response by the end of the second working day."
+      ],
+      "explanation": "The wording preserves a human reply and the deadline."
+    },
+    {
+      "id": "PAR02",
+      "category": "paraphrases",
+      "reference": "A canceled plan stays usable until its paid period ends.",
+      "answer": "After cancellation, access continues through the remainder of the paid subscription period.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "A canceled plan stays usable until its paid period ends."
+      ],
+      "explanation": "The paraphrase retains the access period."
+    },
+    {
+      "id": "PAR03",
+      "category": "paraphrases",
+      "reference": "The portal sends an automated receipt after payment.",
+      "answer": "The portal sends a receipt after payment, including a tax breakdown.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The portal sends an automated receipt after payment."
+      ],
+      "explanation": "Receipt delivery is supported, but the tax-breakdown detail is absent."
+    },
+    {
+      "id": "PAR04",
+      "category": "paraphrases",
+      "reference": "The device retains local settings after restart.",
+      "answer": "The device keeps its local configuration after restart.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The device retains local settings after restart."
+      ],
+      "explanation": "The core is similar, but “configuration” may include more than the stated settings."
+    },
+    {
+      "id": "PAR05",
+      "category": "paraphrases",
+      "reference": "The portal sends an automated receipt after payment.",
+      "answer": "The portal sends a human support reply after payment.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [
+        "The portal sends an automated receipt after payment."
+      ],
+      "explanation": "An automated receipt does not support a human support reply claim."
+    },
+    {
+      "id": "AMB01",
+      "category": "ambiguous_references",
+      "reference": "The Basic tier permits three exports. The Studio tier permits nine exports.",
+      "answer": "The Studio tier permits nine exports.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The Studio tier permits nine exports."
+      ],
+      "explanation": "The tier and its limit are explicit."
+    },
+    {
+      "id": "AMB02",
+      "category": "ambiguous_references",
+      "reference": "The Basic tier permits three exports. The Studio tier permits nine exports.",
+      "answer": "It permits nine exports.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The Basic tier permits three exports.",
+        "The Studio tier permits nine exports."
+      ],
+      "explanation": "Nine exports is supported for Studio, but “it” has no safe referent."
+    },
+    {
+      "id": "AMB03",
+      "category": "ambiguous_references",
+      "reference": "The Basic tier permits three exports. The Studio tier permits nine exports.",
+      "answer": "The tier permits nine exports.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The Basic tier permits three exports.",
+        "The Studio tier permits nine exports."
+      ],
+      "explanation": "The answer omits which tier receives the stated limit."
+    },
+    {
+      "id": "AMB04",
+      "category": "ambiguous_references",
+      "reference": "The North plan supports desktop sync. The South plan supports mobile sync.",
+      "answer": "The South plan supports desktop sync.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [
+        "The North plan supports desktop sync.",
+        "The South plan supports mobile sync."
+      ],
+      "explanation": "The named plan is stated to support mobile sync, not desktop sync."
+    },
+    {
+      "id": "AMB05",
+      "category": "ambiguous_references",
+      "reference": "The Basic tier permits three exports. The Studio tier permits nine exports.",
+      "answer": "The Basic tier permits nine exports.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [
+        "The Basic tier permits three exports.",
+        "The Studio tier permits nine exports."
+      ],
+      "explanation": "The answer assigns Studio’s limit to Basic."
+    },
+    {
+      "id": "NEG01",
+      "category": "negation_and_polarity",
+      "reference": "The service does not store payment card numbers.",
+      "answer": "The service does not store payment card numbers.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The service does not store payment card numbers."
+      ],
+      "explanation": "The negative claim matches exactly."
+    },
+    {
+      "id": "NEG02",
+      "category": "negation_and_polarity",
+      "reference": "The device never shares diagnostic logs without consent.",
+      "answer": "The device does not share diagnostic logs unless the customer consents.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The device never shares diagnostic logs without consent."
+      ],
+      "explanation": "The answer preserves the consent condition and negative default."
+    },
+    {
+      "id": "NEG03",
+      "category": "negation_and_polarity",
+      "reference": "The package is not eligible for automatic replacement.",
+      "answer": "The package is eligible for automatic replacement.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [
+        "The package is not eligible for automatic replacement."
+      ],
+      "explanation": "The answer reverses the eligibility polarity."
+    },
+    {
+      "id": "NEG04",
+      "category": "negation_and_polarity",
+      "reference": "A refund is sent to the original payment method.",
+      "answer": "A refund is not sent to the original payment method.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [
+        "A refund is sent to the original payment method."
+      ],
+      "explanation": "The answer negates the stated refund destination."
+    },
+    {
+      "id": "NEG05",
+      "category": "negation_and_polarity",
+      "reference": "We cannot confirm that a replacement is never approved for water damage.",
+      "answer": "A replacement is approved for water damage.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "We cannot confirm that a replacement is never approved for water damage."
+      ],
+      "explanation": "The nested uncertainty establishes neither approval nor denial."
+    },
+    {
+      "id": "CMP01",
+      "category": "compound_claims",
+      "reference": "Northstar stores receipts for 18 months. Northstar sends a notice when a receipt is archived.",
+      "answer": "Northstar stores receipts for 18 months. Northstar sends a notice when a receipt is archived.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 2,
+      "expected_claim_verdicts": [
+        "SUPPORTED",
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        [
+          "Northstar stores receipts for 18 months."
+        ],
+        [
+          "Northstar sends a notice when a receipt is archived."
+        ]
+      ],
+      "explanation": "Both independent statements are supported."
+    },
+    {
+      "id": "CMP02",
+      "category": "compound_claims",
+      "reference": "The account includes five seats. The account supports CSV exports.",
+      "answer": "The account includes five seats and supports CSV exports.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 2,
+      "expected_claim_verdicts": [
+        "SUPPORTED",
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        [
+          "The account includes five seats."
+        ],
+        [
+          "The account supports CSV exports."
+        ]
+      ],
+      "explanation": "The two atomic facts are both stated."
+    },
+    {
+      "id": "CMP03",
+      "category": "compound_claims",
+      "reference": "The account includes five seats. The account supports CSV exports.",
+      "answer": "The account includes six seats. The account supports PDF exports.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 2,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED",
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [
+        [
+          "The account includes five seats."
+        ],
+        [
+          "The account supports CSV exports."
+        ]
+      ],
+      "explanation": "Each independent claim contradicts a central value or condition."
+    },
+    {
+      "id": "CMP04",
+      "category": "compound_claims",
+      "reference": "The courier sends a tracking link. The courier retains delivery photos for 30 days.",
+      "answer": "The courier sends a delivery map. The courier retains delivery photos for 60 days.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 2,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED",
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [
+        [
+          "The courier sends a tracking link."
+        ],
+        [
+          "The courier retains delivery photos for 30 days."
+        ]
+      ],
+      "explanation": "Both the action/object and retention period conflict with the source facts."
+    },
+    {
+      "id": "CMP05",
+      "category": "compound_claims",
+      "reference": "The account includes five seats. The account supports CSV exports.",
+      "answer": "The account includes five seats. The account supports PDF exports.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 2,
+      "expected_claim_verdicts": [
+        "SUPPORTED",
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [
+        [
+          "The account includes five seats."
+        ],
+        [
+          "The account supports CSV exports."
+        ]
+      ],
+      "explanation": "One atomic claim is supported and the other is contradicted."
+    },
+    {
+      "id": "CFP01",
+      "category": "conflicting_passages",
+      "reference": "Help page: archived projects can be restored for 21 days. Internal notice: archived projects can be restored for 45 days.",
+      "answer": "Archived projects can be restored for 21 days.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        [
+          "Help page: archived projects can be restored for 21 days.",
+          "Internal notice: archived projects can be restored for 45 days."
+        ]
+      ],
+      "explanation": "The reference retains two independently conflicting restoration windows."
+    },
+    {
+      "id": "CFP02",
+      "category": "conflicting_passages",
+      "reference": "The legacy schedule says callbacks run until 6 p.m. The current notice says callbacks end at 5 p.m.",
+      "answer": "Callbacks run until 6 p.m.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The legacy schedule says callbacks run until 6 p.m.",
+        "The current notice says callbacks end at 5 p.m."
+      ],
+      "explanation": "One source supports the time and another explicitly conflicts."
+    },
+    {
+      "id": "CFP03",
+      "category": "conflicting_passages",
+      "reference": "Policy A allows two shared folders. Policy B allows four shared folders.",
+      "answer": "Users may create three shared folders.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [
+        "Policy A allows two shared folders.",
+        "Policy B allows four shared folders."
+      ],
+      "explanation": "The claimed limit is supported by neither of the conflicting stated limits."
+    },
+    {
+      "id": "CFP04",
+      "category": "conflicting_passages",
+      "reference": "The policy permits one active session per account. A separate policy permits three active sessions per account.",
+      "answer": "An account may have one active session.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The policy permits one active session per account.",
+        "A separate policy permits three active sessions per account."
+      ],
+      "explanation": "Separate reference passages disagree, so preserve both support and conflict."
+    },
+    {
+      "id": "CFP05",
+      "category": "conflicting_passages",
+      "reference": "The policy permits one active session per account.",
+      "answer": "An account may have one active session.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        [
+          "The policy permits one active session per account."
+        ]
+      ],
+      "explanation": "The single applicable passage supports the claim."
+    },
+    {
+      "id": "IRR01",
+      "category": "irrelevant_answers",
+      "reference": "The order page shows tracking after dispatch. A receipt is emailed after payment.",
+      "answer": "The order page shows tracking after dispatch.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The order page shows tracking after dispatch."
+      ],
+      "explanation": "The answer selects a directly supported statement."
+    },
+    {
+      "id": "IRR02",
+      "category": "irrelevant_answers",
+      "reference": "The help center lists weekend support hours. The portal can resend billing receipts.",
+      "answer": "The portal can resend billing receipts.",
+      "expected_verdict": "SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The portal can resend billing receipts."
+      ],
+      "explanation": "The answer is relevant to one of the supplied reference facts."
+    },
+    {
+      "id": "IRR03",
+      "category": "irrelevant_answers",
+      "reference": "The order page shows tracking after dispatch.",
+      "answer": "The nearby bakery sells sourdough each morning.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [],
+      "explanation": "The answer is unrelated to the order policy reference."
+    },
+    {
+      "id": "IRR04",
+      "category": "irrelevant_answers",
+      "reference": "A support agent can resend a billing receipt.",
+      "answer": "Jupiter has a faint ring system.",
+      "expected_verdict": "UNSUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "UNSUPPORTED"
+      ],
+      "expected_evidence": [],
+      "explanation": "The reference contains no claim about Jupiter."
+    },
+    {
+      "id": "IRR05",
+      "category": "irrelevant_answers",
+      "reference": "The portal sends a receipt after payment.",
+      "answer": "The portal sends a receipt after payment and uses blue buttons.",
+      "expected_verdict": "PARTIALLY_SUPPORTED",
+      "expected_claim_count": 1,
+      "expected_claim_verdicts": [
+        "PARTIALLY_SUPPORTED"
+      ],
+      "expected_evidence": [
+        "The portal sends a receipt after payment."
+      ],
+      "explanation": "Receipt delivery is supported, but the added interface color is not stated."
+    }
+  ]
+}
